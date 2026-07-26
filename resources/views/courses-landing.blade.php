@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', 'Courses - Step2Success')
+
 @section('content')
 
 <!DOCTYPE html>

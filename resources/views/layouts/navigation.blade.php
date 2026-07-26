@@ -6,7 +6,6 @@
         <div>
 
             <a href="/" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 20px; font-weight: 800; letter-spacing: 0.5px; color: #111827;">
-    <img src="{{ asset('images/logooo.jpg') }}" alt="Step2Success Logo" style="height: 40px; width: auto; display: block; object-fit: contain;">
     <span>STEP2 <span style="color: #004aad;">SUCCESS</span></span>
 </a>
         </div>
@@ -18,12 +17,7 @@
                HOME
             </a>
             
-            <a href="{{ Route::has('career') ? route('career') : '#' }}" 
-               class="nav-link-item {{ request()->is('career*') ? 'active-link' : '' }}">
-               CAREER COUNSELING
-            </a>
-            
-            <a href="{{ Route::has('user.courses.index') ? route('user.courses.index') : '/courses' }}" 
+            <a href="{{ Route::has('user.courses.index') ? route('user.courses.index') : '/courses' }}"
                class="nav-link-item {{ request()->is('courses*') || request()->is('course*') ? 'active-link' : '' }}">
                COURSES
             </a>
@@ -79,16 +73,6 @@
                                     <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
                                 </svg>
                                 My Courses
-                            </a>
-
-                            <!-- My Profile Link -->
-                            <a href="{{ Route::has('profile') ? route('profile') : '#' }}" 
-                               style="display: flex; align-items: center; gap: 10px; padding: 8px 0; color: #374151; text-decoration: none; font-size: 13.5px; font-weight: 600; transition: color 0.2s;">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#004aad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                                    <circle cx="12" cy="7" r="4"></circle>
-                                </svg>
-                                My Profile
                             </a>
 
                             <div style="border-top: 1px solid #f3f4f6; margin-top: 8px; padding-top: 8px;">

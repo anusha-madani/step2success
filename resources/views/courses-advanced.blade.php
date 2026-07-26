@@ -137,40 +137,6 @@
             display: flex; align-items: center; justify-content: center; font-size: 36px;
         }
 
-        /* ===== ENROLLMENT MODAL ===== */
-        .enroll-modal-content { border-radius: 28px; border: none; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25); }
-        .modal-state { padding: 44px 36px; text-align: center; }
-        .state-icon {
-            width: 84px; height: 84px; margin: 0 auto 22px auto; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; font-size: 34px;
-        }
-        .state-icon.loading { background: var(--primary-soft); }
-        .state-icon.success { background: #ecfdf5; color: #059669; animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
-        @keyframes popIn { 0% { transform: scale(0.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-
-        .spinner-ring {
-            width: 44px; height: 44px; border-radius: 50%;
-            border: 4px solid #dbeafe; border-top-color: var(--primary);
-            animation: spin 0.8s linear infinite;
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        .modal-state h4 { font-size: 21px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
-        .modal-state p { font-size: 14px; color: var(--slate); line-height: 1.7; max-width: 360px; margin: 0 auto; }
-        .modal-course-pill {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: var(--primary-soft); color: var(--primary);
-            font-size: 12.5px; font-weight: 700;
-            padding: 8px 18px; border-radius: 100px; margin-top: 18px;
-        }
-        .modal-close-btn {
-            background: var(--primary); color: #fff; border: none;
-            border-radius: 14px; padding: 13px 34px;
-            font-size: 14px; font-weight: 700; margin-top: 26px;
-            transition: all 0.25s ease;
-            box-shadow: 0 4px 14px rgba(0, 86, 179, 0.25);
-        }
-        .modal-close-btn:hover { background: var(--primary-dark); }
     </style>
 </head>
 <body>
@@ -251,14 +217,19 @@
                     @endif
                 </div>
 
+                @php $myApplication = $myApplications[$course->id] ?? null; @endphp
                 @if($course->enrollment_status === 'closed')
                     <button type="button" class="enroll-btn" disabled>
                         <i class="fa-solid fa-lock"></i> Enrollment Closed
                     </button>
+                @elseif($myApplication)
+                    <a href="{{ route('applications.status', $myApplication->id) }}" class="enroll-btn" style="background: #fff; color: var(--primary); border: 1.5px solid var(--primary); box-shadow: none;">
+                        <i class="fa-solid fa-file-circle-check"></i> View Application Status
+                    </a>
                 @else
-                    <button type="button" class="enroll-btn enroll-now-btn" data-title="{{ $course->title }}">
-                        <i class="fa-solid fa-paper-plane"></i> Enroll Now
-                    </button>
+                    <a href="{{ route('applications.create', $course->id) }}" class="enroll-btn">
+                        <i class="fa-solid fa-file-signature"></i> Apply Now
+                    </a>
                 @endif
             </div>
         </div>
@@ -270,7 +241,7 @@
             <p style="color: var(--slate); font-size: 14px; max-width: 400px; margin: 0 auto 26px auto;">
                 Our team is preparing premium instructor-led tracks. Meanwhile, explore our Basic Model courses to keep learning.
             </p>
-            <a href="{{ route('user.courses.basic') }}" style="display: inline-flex; align-items: center; gap: 8px; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 13px 28px; border-radius: 14px; box-shadow: 0 4px 14px rgba(0, 86, 179, 0.25);">
+            <a href="{{ route('user.basic.courses') }}" style="display: inline-flex; align-items: center; gap: 8px; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 13px 28px; border-radius: 14px; box-shadow: 0 4px 14px rgba(0, 86, 179, 0.25);">
                 <i class="fa-solid fa-book-open"></i> Browse Basic Courses
             </a>
         </div>
@@ -278,62 +249,7 @@
     </div>
 </div>
 
-<!-- ================= ENROLLMENT REQUEST MODAL ================= -->
-<div class="modal fade" id="enrollModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content enroll-modal-content">
-
-            <!-- Loading state -->
-            <div class="modal-state" id="enrollLoading">
-                <div class="state-icon loading"><div class="spinner-ring"></div></div>
-                <h4>Submitting Your Request…</h4>
-                <p>Please wait while we securely send your enrollment request to our team.</p>
-            </div>
-
-            <!-- Success state -->
-            <div class="modal-state" id="enrollSuccess" style="display: none;">
-                <div class="state-icon success"><i class="fa-solid fa-circle-check"></i></div>
-                <h4>Enrollment Request Sent</h4>
-                <p>Thank you for your interest. Our team will review your request and contact you shortly with further details.</p>
-                <div class="modal-course-pill">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                    <span id="enrolledCourseName"></span>
-                </div>
-                <br>
-                <button type="button" class="modal-close-btn" data-bs-dismiss="modal">
-                    <i class="fa-solid fa-check me-1"></i> Got It
-                </button>
-            </div>
-
-        </div>
-    </div>
-</div>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const enrollModal = new bootstrap.Modal(document.getElementById('enrollModal'));
-    const loadingState = document.getElementById('enrollLoading');
-    const successState = document.getElementById('enrollSuccess');
-
-    document.querySelectorAll('.enroll-now-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            document.getElementById('enrolledCourseName').textContent = this.getAttribute('data-title');
-
-            /* Loading state pehle dikhao, phir confirmation
-               (koi actual enrollment nahi hoti — sirf request-received message) */
-            loadingState.style.display = 'block';
-            successState.style.display = 'none';
-            enrollModal.show();
-
-            setTimeout(function () {
-                loadingState.style.display = 'none';
-                successState.style.display = 'block';
-            }, 1100);
-        });
-    });
-});
-</script>
 </body>
 </html>
 @endsection

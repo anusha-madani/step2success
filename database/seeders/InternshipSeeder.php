@@ -16,7 +16,7 @@ class InternshipSeeder extends Seeder
    // 1. Curriculum Development
         Internship::create([
             'title' => 'Curriculum Development Intern',
-            'company' => 'EduFutures Org',
+            'company' => 'Step2Success Org',
             'location' => 'Karachi, Pakistan',
             'type' => 'Remote',
             'category' => 'Education',
@@ -128,7 +128,7 @@ class InternshipSeeder extends Seeder
         // 9. HR & Student Counselor
         Internship::create([
             'title' => 'HR & Student Relations Intern',
-            'company' => 'EduFutures Org',
+            'company' => 'Step2Success Org',
             'location' => 'Karachi, Pakistan',
             'type' => 'On-site',
             'category' => 'Management',

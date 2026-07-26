@@ -12,7 +12,7 @@ return new class extends Migration
    public function up()
 {
     Schema::table('course_user', function (Blueprint $table) {
-        $table->boolean('is_test_completed')->default(false)->after('status');
+        $table->boolean('is_test_completed')->default(false)->after('is_completed');
     });
 }
     /**

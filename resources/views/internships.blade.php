@@ -7,9 +7,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduFutures - Internship Portal</title>
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Step2Success - Internship Portal</title>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Leaflet OpenStreetMap CSS -->
@@ -74,6 +72,12 @@
         
         .btn-cobalt { background-color: var(--cobalt-blue); color: white; font-weight: 600; }
         .btn-cobalt:hover { background-color: #003680; color: white; }
+
+        /* Tailwind's "collapse" utility (visibility:collapse) clashes with Bootstrap's
+           accordion "collapse" state class and hides the answer right after it opens. */
+        #faqAccordion .accordion-collapse.show {
+            visibility: visible !important;
+        }
         
         .btn-purple { background-color: var(--indigo-purple); color: white; font-weight: 600; }
         .btn-purple:hover { background-color: #593cb8; color: white; }
@@ -139,7 +143,7 @@
             <div class="row align-items-center g-4">
                 <div class="col-lg-6">
                     <span class="badge mb-2 px-3 py-2 rounded-pill" style="background-color: var(--indigo-purple);">Unlock Your Potential</span>
-                    <h1 class="hero-title mb-3">EDUFUTURES INTERNSHIP PROGRAM</h1>
+                    <h1 class="hero-title mb-3">STEP2SUCCESS INTERNSHIP PROGRAM</h1>
                     <p class="hero-subtitle mb-4">Start Your Journey in Education & Innovation. Gain hands-on exposure alongside top experts.</p>
                     <a href="#search-section" class="btn btn-cobalt fw-bold px-4 py-2 rounded-pill shadow-sm">
                         Explore Opportunities <i class="fa-solid fa-arrow-down ms-1"></i>
@@ -441,7 +445,7 @@
                 <div>
                     <h5 class="modal-title fw-bold mb-1">{{ $internship->title ?? 'Curriculum Development Intern' }}</h5>
                     <div class="d-flex align-items-center gap-2 text-white-50 fs-7">
-                        <span><i class="fa-solid fa-building me-1"></i> {{ $internship->company ?? 'EduFutures Org' }}</span>
+                        <span><i class="fa-solid fa-building me-1"></i> {{ $internship->company ?? 'Step2Success Org' }}</span>
                         <span>&bull;</span>
                         <span><i class="fa-solid fa-location-dot me-1"></i> {{ $internship->location ?? 'Karachi, Pakistan' }}</span>
                     </div>
@@ -555,7 +559,7 @@
         </div>
     </div>
 
-    <!-- 4. LIFE AS AN EDUFUTURES INTERN SECTION (UPDATED LAYOUT) -->
+    <!-- 4. LIFE AS AN STEP2SUCCESS INTERN SECTION (UPDATED LAYOUT) -->
     <section class="container my-5 py-4">
         <h3 class="fw-bold text-center mb-4 text-dark">Life as an Step2Success Intern</h3>
         
@@ -616,7 +620,7 @@
                     <div class="accordion-item border-0 mb-2 shadow-sm rounded">
                         <h2 class="accordion-header" id="faqHeading2">
                             <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                                Who can apply to EduFutures?
+                                Who can apply to Step2Success?
                             </button>
                         </h2>
                         <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
@@ -678,7 +682,6 @@
           @include('layouts.footer')
 
     <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <!-- Leaflet Map Script -->

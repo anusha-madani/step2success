@@ -9,6 +9,7 @@
             <h2 class="text-2xl font-bold text-gray-800 tracking-tight">Manage Courses</h2>
             <div class="flex gap-3">
                 <a href="{{ route('admin.dashboard') }}" class="bg-slate-700 text-white px-5 py-2 rounded-lg hover:bg-slate-800 transition">Dashboard</a>
+                <a href="{{ route('admin.applications.index') }}" class="bg-slate-700 text-white px-5 py-2 rounded-lg hover:bg-slate-800 transition">Applications</a>
                 <a href="{{ route('courses.create') }}" class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition font-semibold">+ Add Course</a>
             </div>
         </div>

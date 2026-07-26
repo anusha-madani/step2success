@@ -270,8 +270,6 @@
 
    <nav class="navbar navbar-expand-lg custom-navbar" id="myNavbar" style="background: rgba(255, 255, 255, 0.65) !important; backdrop-filter: blur(12px) !important; -webkit-backdrop-filter: blur(12px) !important;">
     <div class="container">
-            <img src="{{ asset('images/logooo-bg.png') }}" alt="Step2Success Logo" style="height: 45px; width: auto; display: block; object-fit: contain; margin-right: 10px"><br>
-
         <a class="navbar-brand font-bold" href="#">STEP2 <span style="color: var(--primary-blue);">SUCCESS</span></a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
             <span class="navbar-toggler-icon"></span>
@@ -279,8 +277,7 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto align-items-center">
                 <li class="nav-item"><a class="nav-link-custom text-decoration-none" href="{{ route('home') }}">HOME</a></li>
-                <li class="nav-item"><a class="nav-link-custom text-decoration-none" href="{{ route('career') }}">CAREER COUNSELING</a></li>
-<li class="nav-item"><a class="nav-link-custom text-decoration-none" href="/courses">COURSES</a></li>
+                <li class="nav-item"><a class="nav-link-custom text-decoration-none" href="/courses">COURSES</a></li>
 <li class="nav-item"><a class="nav-link-custom text-decoration-none" href="{{ route('internships.index') }}">INTERNSHIPS</a></li>                <li class="nav-item"><a class="nav-link-custom text-decoration-none" href="{{ route('builder') }}">RESUME BUILDER</a></li>
                 <li class="nav-item"><a class="nav-link-custom text-decoration-none" href="{{ route('about') }}">ABOUT US</a></li>
 
@@ -315,7 +312,6 @@
                                 <small class="text-primary fw-medium">{{ ucfirst(Auth::user()->role) }}</small>
                             </li>
                             <li><a class="dropdown-item rounded" href="{{ route('my.courses') }}"><i class="fas fa-book-reader me-2 text-primary"></i> My Courses</a></li>
-                            <li><a class="dropdown-item rounded" href="#"><i class="fas fa-user-circle me-2 text-primary"></i> My Profile</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li>
                                 <form method="POST" action="{{ route('logout') }}">
@@ -633,6 +629,11 @@
         }
 
         setInterval(changeSlide, 4000); // Automated rotation bound to 4 seconds interval
+    </script>
+
+    <!-- Chatbase Chatbot Widget -->
+    <script>
+    (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="QHIDnuPjRgf2S5SHWG502";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
     </script>
 </body>
 </html>

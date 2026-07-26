@@ -25,6 +25,12 @@
                 <a href="{{ route('admin.courses.index') }}" class="flex items-center py-3 px-6 text-gray-400 hover:bg-slate-800 hover:text-white transition">
                     <i class="fas fa-book mr-3"></i> Manage Courses
                 </a>
+                <a href="{{ route('admin.applications.index') }}" class="flex items-center justify-between py-3 px-6 text-gray-400 hover:bg-slate-800 hover:text-white transition">
+                    <span><i class="fas fa-file-lines mr-3"></i> Applications</span>
+                    @if($pendingApplications > 0)
+                        <span class="bg-yellow-400 text-slate-900 text-xs font-bold px-2 py-0.5 rounded-full">{{ $pendingApplications }}</span>
+                    @endif
+                </a>
                 <a href="#" class="flex items-center py-3 px-6 text-gray-400 hover:bg-slate-800 hover:text-white transition">
                     <i class="fas fa-users mr-3"></i> Students
                 </a>
@@ -80,6 +86,18 @@
                             <div>
                                 <p class="text-sm text-gray-500 uppercase font-bold">Resumes Generated</p>
                                 <p class="text-2xl font-semibold">89</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-yellow-500">
+                        <div class="flex items-center">
+                            <div class="p-3 bg-yellow-100 rounded-full text-yellow-600 mr-4">
+                                <i class="fas fa-file-lines fa-2x"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 uppercase font-bold">Pending Applications</p>
+                                <p class="text-2xl font-semibold">{{ $pendingApplications }}</p>
                             </div>
                         </div>
                     </div>

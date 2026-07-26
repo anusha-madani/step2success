@@ -7,6 +7,8 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\InternshipController;
+use App\Http\Controllers\CourseApplicationController;
+use App\Http\Controllers\AdminApplicationController;
 
 
 // --- Basic Public Pages ---
@@ -59,7 +61,8 @@ Route::middleware(['auth'])->group(function () {
     })->name('course.frontend');
 
     Route::get('/course-frontend-test', function () {
-        return view('course-frontend-test');
+        $course = \App\Models\Course::where('title', 'Frontend Development')->first();
+        return view('course-frontend-test', compact('course'));
     })->name('course.frontend.test');
 
     Route::get('/course-uiux-test', [CourseController::class, 'showUiuxTest'])->name('course.uiux.test');
@@ -86,6 +89,13 @@ Route::middleware(['auth'])->group(function () {
 
 
     Route::get('/courses', [CourseController::class, 'index'])->name('courses');
+
+    // --- Advanced Course Admission & Enrollment Workflow ---
+    Route::get('/advanced-courses/{id}/apply', [CourseApplicationController::class, 'create'])->name('applications.create');
+    Route::post('/advanced-courses/{id}/apply', [CourseApplicationController::class, 'store'])->name('applications.store');
+    Route::get('/applications/{id}', [CourseApplicationController::class, 'status'])->name('applications.status');
+    Route::post('/applications/{id}/proceed', [CourseApplicationController::class, 'proceed'])->name('applications.proceed');
+    Route::get('/my-applications', [CourseApplicationController::class, 'index'])->name('applications.index');
 });
 
 
@@ -101,6 +111,11 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::post('/admin/courses/store', [CourseController::class, 'store'])->name('courses.store');
     Route::put('/admin/courses/{id}', [CourseController::class, 'update'])->name('admin.courses.update');
     Route::delete('/admin/courses/{id}', [CourseController::class, 'destroy'])->name('admin.courses.destroy');
+
+    // Admin Applications Management
+    Route::get('/admin/applications', [AdminApplicationController::class, 'index'])->name('admin.applications.index');
+    Route::get('/admin/applications/{id}', [AdminApplicationController::class, 'show'])->name('admin.applications.show');
+    Route::post('/admin/applications/{id}/status', [AdminApplicationController::class, 'updateStatus'])->name('admin.applications.updateStatus');
 
 });
 

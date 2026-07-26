@@ -149,7 +149,16 @@ public function advancedCourses()
         ->orderByDesc('is_featured')
         ->get();
 
-    return view('courses-advanced', compact('courses'));
+    $myApplications = [];
+    if (Auth::check()) {
+        $myApplications = \App\Models\CourseApplication::where('user_id', Auth::id())
+            ->whereIn('course_id', $courses->pluck('id'))
+            ->latest()
+            ->get()
+            ->keyBy('course_id');
+    }
+
+    return view('courses-advanced', compact('courses', 'myApplications'));
 }
     // ==========================================
     // STUDENT SIDE LOGIC (CREDITS & LOCKING)
@@ -322,35 +331,43 @@ public function sql()
 
 
     public function showFrontendTest() {
-        return view('course-frontend-test'); // Load views/student/course-frontend-test.blade.php
+        $course = Course::where('title', 'Frontend Development')->first();
+        return view('course-frontend-test', compact('course')); // Load views/student/course-frontend-test.blade.php
     }
 
     public function showUiuxTest() {
-        return view('course-uiux-test'); // Load views/student/course-uiux-test.blade.php
+        $course = Course::where('title', 'UI/UX Design')->first();
+        return view('course-uiux-test', compact('course')); // Load views/student/course-uiux-test.blade.php
     }
 
     public function showSqlTest() {
-        return view('course-sql-test'); // Load views/student/course-sql-test.blade.php
+        $course = Course::where('title', 'Database Fundamentals (SQL & MySQL)')->first();
+        return view('course-sql-test', compact('course')); // Load views/student/course-sql-test.blade.php
     }
 
     public function showMarketingTest() {
-        return view('course-marketing-test'); // Load views/student/course-marketing-test.blade.php
+        $course = Course::where('title', 'Digital Marketing')->first();
+        return view('course-marketing-test', compact('course')); // Load views/student/course-marketing-test.blade.php
     }
 
     public function showGithubTest() {
-        return view('course-github-test'); // Load views/student/course-github-test.blade.php
+        $course = Course::where('title', 'Git & GitHub for Beginners')->first();
+        return view('course-github-test', compact('course')); // Load views/student/course-github-test.blade.php
     }
 
     public function showGraphicTest() {
-        return view('course-graphic-test'); // Load views/student/course-graphic-test.blade.php
+        $course = Course::where('title', 'Graphic Design')->first();
+        return view('course-grapic-test', compact('course')); // Load views/student/course-grapic-test.blade.php
     }
 
     public function showMsOfficeTest() {
-        return view('course-msoffice-test'); // Load views/student/course-msoffice-test.blade.php
+        $course = Course::where('title', 'Microsoft Office (Word, Excel & PowerPoint)')->first();
+        return view('course-msoffice-test', compact('course')); // Load views/student/course-msoffice-test.blade.php
     }
 
     public function showCyberTest() {
-        return view('course-cyber-test'); // Load views/student/course-cyber-test.blade.php
+        $course = Course::where('title', 'Cybersecurity Fundamentals')->first();
+        return view('course-cyber-test', compact('course')); // Load views/student/course-cyber-test.blade.php
     }
 
 

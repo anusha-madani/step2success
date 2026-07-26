@@ -15,9 +15,12 @@ class AdminMiddleware
      */
  public function handle(Request $request, Closure $next): Response
 {
-    // Sirf ye check karne ke liye ke login hai ya nahi
+    if (auth()->check() && strtolower(trim(auth()->user()->role)) === 'admin') {
+        return $next($request);
+    }
+
     if (auth()->check()) {
-        return $next($request); 
+        return redirect('/')->with('error', 'You are not authorized to access this area.');
     }
 
     return redirect('/')->with('error', 'Login karein pehle.');

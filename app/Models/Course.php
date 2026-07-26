@@ -12,7 +12,8 @@ class Course extends Model
         'level',
         'price_credits',
         'file_path',
-        'thumbnail'
+        'thumbnail',
+        'is_featured'
     ];
 
     public function users() {

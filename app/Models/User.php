@@ -55,4 +55,9 @@ class User extends Authenticatable
                     ->withPivot('is_completed')
                     ->withTimestamps();
     }
+
+    public function courseApplications()
+    {
+        return $this->hasMany(CourseApplication::class);
+    }
 }

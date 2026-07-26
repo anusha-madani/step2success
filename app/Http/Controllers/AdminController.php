@@ -11,6 +11,7 @@ class AdminController extends Controller
     public function index(){
 
        $totalcourses = \App\Models\Course::count();
-        return view ('admin.dashboard', compact('totalcourses'));
+       $pendingApplications = \App\Models\CourseApplication::where('status', 'pending')->count();
+        return view ('admin.dashboard', compact('totalcourses', 'pendingApplications'));
     }
 }
